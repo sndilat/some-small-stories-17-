@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17: Der Pionier & Her Unspoken Story</title>
+    <style>
+        :root {
+            --bg-color: #f4f4f6;
+            --card-bg: #ffffff;
+            --text-primary: #333336;
+            --text-secondary: #66666e;
+            --accent-gray: #e2e2e8;
+            --border-color: #ededf2;
+            --button-bg: #4a4a52;
+            --button-hover: #2d2d32;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.7;
+            padding: 20px 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 680px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 30px 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Audio Player Styling */
+        .music-player {
+            background-color: #f8f8fa;
+            border: 1px solid var(--border-color);
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .music-info {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .music-info strong {
+            color: var(--text-primary);
+            display: block;
+        }
+
+        audio {
+            height: 32px;
+            max-width: 180px;
+        }
+
+        /* Header & Photo */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .photo-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 260px;
+            margin: 0 auto 15px;
+            background-color: #eef0f2;
+            border-radius: 12px;
+            border: 1px dashed #c5c5d0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .photo-placeholder {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            padding: 10px;
+        }
+
+        .upload-btn {
+            background: var(--card-bg);
+            border: 1px solid #c5c5d0;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 8px;
+            color: var(--text-primary);
+        }
+
+        /* Story Content */
+        .story-content p {
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            text-align: justify;
+        }
+
+        blockquote {
+            background-color: #f8f8fa;
+            border-left: 3px solid #9e9ea8;
+            padding: 12px 16px;
+            margin: 20px 0;
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: var(--border-color);
+            margin: 30px 0;
+        }
+
+        /* Message Section */
+        .section-title {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .comment-form {
+            background: #f8f8fa;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #dcdce2;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: #ffffff;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: #9e9ea8;
+        }
+
+        .emoji-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .emoji-btn {
+            background: #ffffff;
+            border: 1px solid #dcdce2;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .emoji-btn.active {
+            border-color: #4a4a52;
+            background: #eef0f2;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--button-bg);
+            color: #ffffff;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: var(--button-hover);
+        }
+
+        .comments-list {
+            margin-top: 20px;
+        }
+
+        .comment-item {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+        }
+
+        .comment-date {
+            font-weight: normal;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        footer p.quote {
+            font-style: italic;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Playback Instrumen Lagu Bertaut -->
+    <div class="music-player">
+        <div class="music-info">
+            <strong>Backsound Instrumental</strong>
+            <span>"Bertaut" ~ Nadin Amizah</span>
+        </div>
+        <audio controls loop>
+            <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
+            Browser kamu tidak mendukung elemen audio.
+        </audio>
+    </div>
+
+    <header>
+        <h1>17: Der Pionier & Her Unspoken Story</h1>
+        <div class="subtitle">"Sebuah catatan kecil di fase 17" 📖</div>
+
+        <div class="photo-wrapper">
+            <img id="preview-img" src="" alt="Foto Ulang Tahun Ke-17">
+            <div class="photo-placeholder" id="placeholder-text">
+                Foto Ulang Tahun Ke-17<br>
+                Birthday Cake 🕷️🎂<br>
+                Sweet Seventeen Memories<br>
+                <button class="upload-btn" onclick="document.getElementById('file-input').click()">Ganti Fotomu</button>
+            </div>
+            <input type="file" id="file-input" accept="image/*" style="display: none;" onchange="loadPhoto(event)">
+        </div>
+        <small style="font-size: 0.75rem; color: var(--text-secondary);">(Klik tombol kamera di atas foto jika ingin mengganti dengan foto kue kamu dari HP)</small>
+    </header>
+
+    <main class="story-content">
+        <p>Hari ini, tepat 31 Agustus, menjadi hari ulang tahun yang terasa sangat berbeda 🎂. Di detik ini, saat menginjak usia 17 tahun, aku berdiri tepat di persimpangan~meninggalkan riuhnya masa remaja dan bersiap mengetuk pintu kedewasaan.</p>
+        
+        <p>Khusus untuk teman-teman yang juga berulang tahun di bulan Agustus ini, selamat ulang tahun! Selamat menyambut babak baru dalam hidup. Di fase menuju kedewasaan ini, semoga setiap doa dan hal baik yang sedang kamu perjuangkan segera diaminkan dan dikabulkan oleh Tuhan 🌟.</p>
+        
+        <p>Sebuah bab baru akan segera dimulai: fase di mana aku tak lagi bisa main-main, melainkan harus mulai memetakan arah masa depan. Setiap permulaan memang terasa berat (Jeder Anfang ist schwer).</p>
+        
+        <p>Namun, kepalaku mendadak riuh oleh begitu banyak pertanyaan yang saling bertabrakan. Apakah aku bisa melewati fase ini dengan baik? Mampukah aku bertahan di tengah proses yang serba tidak mudah? Bagaimana jika aku gagal? Bagaimana jika langkah yang kuambil justru salah? Sanggupkah aku melintasi jalan panjang ini sendirian? Biarkan keyakinan mengalahkan segala rasa takut (Faith over fear).</p>
+        
+        <p>Banyak orang melihatku sebagai sosok independent woman dan self-sufficient. Padahal nyatanya tidak selalu begitu, ada saat-saat di mana aku berada di titik putus asa dan bingung harus melangkah ke mana. Melihat teman-teman seumuranku, ada dua pemandangan yang sering kutatap dengan rasa haru. Di satu sisi, ada yang bebas berlari menikmati manisnya masa muda. Di sisi lain, ada mereka yang sama-sama berjuang, tapi rasanya sudah melangkah jauh di depanku.</p>
+        
+        <blockquote>"Behind a strong mask, lies a heart trying its best." ❤️‍🩹</blockquote>
+
+        <p>Melihat itu semua, aku sering kali memilih untuk menyelami apa yang sedang kutekuni di bidang non-akademik. Sesekali aku memang ikut melangkah keluar hanya untuk melepas penat dan merasakan hangatnya pertemanan. Namun, ada getar cemas ketika melihat langkah orang lain yang begitu cepat. Tetapi aku menyadarkan diriku kembali: setiap jiwa memiliki musim dan garis waktunya sendiri. Sementara ada mereka yang lahir untuk melanjutkan takdir yang sudah tertata, aku harus memeluk kenyataan dengan penuh keteguhan: aku tak lahir sebagai pewaris jalan, melainkan seorang perintis yang harus menorehkan jejaknya sendiri 🌱. Setiap orang adalah penempa takdirnya sendiri (Jedermann ist seines Glückes Schmied).</p>
+        
+        <p>Memasuki kelas 11 ini, kepalaku kembali dipenuhi pertanyaan: Mampukah aku menembus universitas impian kelak lewat jalur beasiswa? Sanggupkah aku membuktikan bahwa jalan yang kupilih ini bisa membawa kebanggaan baru bagi keluarga? 🎓 Di mana ada kemauan, di sana pasti ada jalan.</p>
+        
+        <p>Di balik riuhnya pertanyaan itu, ada sosok Mama yang menjadi penopang dan bahan bakar utama semangatku 🤍. Beliau menyimpan harapan yang begitu besar agar aku bisa duduk di bangku kuliah—menjadi orang pertama di rumah kami yang menyandang gelar sarjana. Dahulu, kedua abangku belum berkesempatan melangkah ke perguruan tinggi karena terbentang oleh keterbatasan ekonomi dan tantangan pendidikan pada zamannya. Impian Mama itulah yang kini menyalakan api di dadaku 🔥. Meski orang tuaku bukan tipe yang pandai menunjukkan kasih sayang lewat pelukan, pujian, atau tindakan hangat yang kasat mata, aku tahu cara mereka mencintai anak-anaknya menyampaikan pesan yang sama~lewat bentuk yang kaku, tenang, dan tanpa banyak bersuara. Love doesn't always roar, sometimes it just silently stays.</p>
+        
+        <p>Terima kasih untuk Abang pertamaku yang tak pernah lelah menopang apa yang adiknya butuhkan. Dan untuk Abang keduaku, dia sosok berani yang rela merantau jauh menyeberangi samudra, bertaruh demi menenun versi terbaik dari dirinya. Meski kini dia kembali dan berjuang dari bawah, aku percaya roda kehidupan akan membawanya pada kejayaan yang setimpal. Trust the timing of your journey.</p>
+        
+        <p>Lalu tentang Bapak, sosoknya kini semakin irit bicara. Bahkan untuk sekadar menukarkan kata tawa atau menanyakan kabar rasanya sangat kaku, entah karena gengsi atau dinding canggung yang tebal. Lucunya, darah Bapak mengalir deras dalam diriku~aku pun tidak pandai mencairkan suasana. Rasa-rasanya aku merindukan pelukan beliau sewaktu kecil dulu~rasa hangat yang perlahan memudar, tergerus oleh jarak dan kecanggungan yang tak kasatmata. Kadang ada rasa iri saat menatap keharmonisan keluarga lain, tapi it’s okay, aku berusaha melapangkan dada. Buah jatuh tak pernah jauh dari pohonnya (Der Apfel fällt tidak weit vom Stamm).</p>
+        
+        <p>Sebagai anak bungsu, ada ketakutan terbesar yang diam-diam menyelinap: rasa-rasanya aku sedang berkejaran dengan waktu. Usia Mama dan Bapak terus bertambah, sementara tanganku belum cukup mampu membalas setiap tetes keringat mereka. Doaku sederhana: semoga Mama dan Bapak selalu diberi umur panjang dan kesehatan 🤲, agar aku punya cukup waktu untuk membahagiakan masa tua kalian. Membahagiakan orang tua adalah janji yang harus kutepati.</p>
+        
+        <p>Merelakan masa remaja demi melangkah dewasa memang membingungkan, tetapi seseorang akan bertumbuh seiring dengan besarnya tantangan yang dipikulnya (man wächst an seinen Aufgaben). Untuk diriku dan keluargaku, bertahanlah sampai mimpi ini benar-benar memeluk kita 🫂</p>
+    </main>
+
+    <hr>
+
+    <section>
+        <div class="section-title">✨ 🙏 ✨<br>Pesan & Terima Kasih 🙏</div>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); text-align: center; margin-bottom: 10px;">
+            Terima kasih banyak untuk kalian yang sudah meluangkan waktu memberikan ucapan dan doa-doa baiknya. Semoga kebaikan yang sama memantul kembali untuk kalian.
+        </p>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); text-align: center;">
+            Terima kasih juga yang sudah berkenan membaca tulisan ini sampai akhir di tengah alurnya yang lumayan panjang. Tak apa jika tidak sempat membaca seluruhnya, kehadiran kalian di sini saja sudah sangat berarti bagiku 🌷.
+        </p>
+    </section>
+
+    <hr>
+
+    <section>
+        <div class="section-title">Jejak Hangat & Balasan 💬</div>
+        
+        <form class="comment-form" id="commentForm">
+            <div class="form-group">
+                <label>Nama / Inisial (Boleh Anonim)</label>
+                <input type="text" id="authorInput" placeholder="Contoh: Teman Baik / Rahma" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Tulis Balasan / Cerita Kamu</label>
+                <textarea id="commentInput" rows="3" placeholder="Sampaikan doa, ucapan ulang tahun, atau bagikan sedikit kisahmu..." required></textarea>
+            </div>
+
+            <label style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 6px;">Pilih Emoji:</label>
+            <div class="emoji-selector">
+                <button type="button" class="emoji-btn active" onclick="selectEmoji('💖', this)">💖</button>
+                <button type="button" class="emoji-btn" onclick="selectEmoji('✨', this)">✨</button>
+                <button type="button" class="emoji-btn" onclick="selectEmoji('🌱', this)">🌱</button>
+                <button type="button" class="emoji-btn" onclick="selectEmoji('🎂', this)">🎂</button>
+            </div>
+
+            <button type="submit" class="submit-btn">Kirim Balasan 💌</button>
+        </form>
+
+        <div class="comments-list" id="commentsList">
+            <p id="emptyNotice" style="text-align: center; color: var(--text-secondary); font-size: 0.85rem; margin-top: 15px;">
+                Belum ada balasan.<br>Jadilah orang pertama yang meninggalkan ucapan atau jejak hangat di sini!
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 31 AGUSTUS • 17TH BIRTHDAY STORY</p>
+        <p class="quote">"Jeder Anfang ist schwer — Jedermann ist seines Glückes Schmied"</p>
+    </footer>
+
+</div>
+
+<script>
+    // Handle Photo Upload Preview
+    function loadPhoto(event) {
+        const image = document.getElementById('preview-img');
+        const placeholder = document.getElementById('placeholder-text');
+        image.src = URL.createObjectURL(event.target.files[0]);
+        image.style.display = 'block';
+        placeholder.style.display = 'none';
+    }
+
+    // Emoji Selection Logic
+    let selectedEmojiVal = '💖';
+    function selectEmoji(emoji, btn) {
+        selectedEmojiVal = emoji;
+        document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    // Comment Submission Logic
+    const commentForm = document.getElementById('commentForm');
+    const commentsList = document.getElementById('commentsList');
+    const emptyNotice = document.getElementById('emptyNotice');
+
+    commentForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('authorInput').value;
+        const text = document.getElementById('commentInput').value;
+        const dateStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+
+        if (emptyNotice) {
+            emptyNotice.style.display = 'none';
+        }
+
+        const newComment = document.createElement('div');
+        newComment.className = 'comment-item';
+        newComment.innerHTML = `
+            <div class="comment-header">
+                <span>${selectedEmojiVal} ${name}</span>
+                <span class="comment-date">${dateStr}</span>
+            </div>
+            <div>${text}</div>
+        `;
+
+        commentsList.prepend(newComment);
+        commentForm.reset();
+        selectEmoji('💖', document.querySelectorAll('.emoji-btn')[0]);
+    });
+</script>
+
+</body>
+</html>
+
